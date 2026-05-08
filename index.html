@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Hasaki.vn - Mỹ phẩm chính hãng & Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="container">
+        <div class="marquee">18H - 22H | GIẢM THÊM 10% KHI MUA TRÊN APP</div>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#" class="logo">HASAKI<span>.VN</span></a>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm sản phẩm, thương hiệu bạn mong muốn..."
+          />
+        </div>
+        <div class="header-actions">
+          <div class="action">
+            <i class="fas fa-user-circle"></i><span>Tài khoản</span>
+          </div>
+          <div class="action">
+            <i class="fas fa-store"></i><span>Cửa hàng</span>
+          </div>
+          <div class="action cart">
+            <i class="fas fa-shopping-cart"></i><span>Giỏ hàng</span>
+            <span class="cart-badge">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <ul class="nav-menu">
+          <li class="menu-item active"><i class="fas fa-bars"></i> DANH MỤC</li>
+          <li class="menu-item">HASAKI DEALS</li>
+          <li class="menu-item">HOT DEALS</li>
+          <li class="menu-item">THƯƠNG HIỆU</li>
+          <li class="menu-item">BÁN CHẠY</li>
+          <li class="menu-item">CLINIC & SPA</li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card opening">
+          <div class="hero-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>KHAI TRƯƠNG</h3>
+          <p>
+            <strong>P. TRƯỜNG VINH, NGHỆ AN</strong><br />174 Nguyễn Du, TP.
+            Vinh
+          </p>
+          <p>
+            <strong>P. HỒNG NGỰ, ĐỒNG THÁP</strong><br />Đ. Nguyễn Tất Thành,
+            TP. Hồng Ngự
+          </p>
+        </div>
+        <div class="hero-card deal">
+          <div class="hero-icon"><i class="fas fa-bolt"></i></div>
+          <h3>DEAL SỐC 2K - 3K</h3>
+          <p>18h - 22h | 13/04 - 19/04</p>
+          <span class="deal-badge">MUA TRỰC TIẾP TẠI CN 313, 314</span>
+        </div>
+        <div class="hero-card freeship">
+          <div class="hero-icon"><i class="fas fa-truck-fast"></i></div>
+          <h3>GIAO NHANH MIỄN PHÍ • 2H</h3>
+          <p>TP.HCM & CẦN THƠ: đơn từ 90K</p>
+          <p>FREE SHIP TOÀN QUỐC đơn từ 249K</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flash-deals">
+      <div class="container">
+        <div class="section-header">
+          <h2><i class="fas fa-bolt"></i> Flash Deals</h2>
+          <div class="flash-tabs">
+            <span class="active">Sale To Đón Lễ</span>
+            <span>Giao 2H</span>
+            <span>Nước Hoa Chính Hãng</span>
+            <span>Clinic & S.P.A</span>
+            <span>Clinic Deals</span>
+            <span>Gia Dụng & Đời Sống</span>
+            <span>Đặt Hẹn</span>
+            <span>Cảm Nang</span>
+          </div>
+        </div>
+        <div class="product-grid" id="flashGrid"></div>
+        <div class="view-all">
+          <a href="#">Xem tất cả <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container main-layout">
+      <aside class="sidebar">
+        <div class="filter-widget">
+          <h3><i class="fas fa-coins"></i> KHOẢNG GIÁ</h3>
+          <div class="price-inputs">
+            <input type="number" id="priceFrom" placeholder="đ TỪ" />
+            <span>—</span>
+            <input type="number" id="priceTo" placeholder="đ ĐẾN" />
+          </div>
+          <button class="btn-filter" id="applyPrice">Áp dụng</button>
+        </div>
+        <div class="filter-widget">
+          <h3><i class="fas fa-tag"></i> THƯƠNG HIỆU</h3>
+          <div class="filter-scroll" id="brandFilter"></div>
+        </div>
+        <div class="filter-widget">
+          <h3><i class="fas fa-leaf"></i> TÌNH TRẠNG TÓC</h3>
+          <div class="filter-scroll" id="hairFilter"></div>
+        </div>
+      </aside>
+
+      <main class="product-main">
+        <div class="sort-bar">
+          <div class="sort-left">
+            <h2>Sản Phẩm Bán Chạy</h2>
+            <span class="product-count" id="productCount">(292 sản phẩm)</span>
+          </div>
+          <div class="sort-options">
+            <button data-sort="bestseller" class="sort-btn active">
+              Bán chạy
+            </button>
+            <button data-sort="newest" class="sort-btn">Mới nhất</button>
+            <button data-sort="priceAsc" class="sort-btn">
+              Giá thấp → cao
+            </button>
+            <button data-sort="priceDesc" class="sort-btn">
+              Giá cao → thấp
+            </button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </main>
+    </div>
+
+    <section class="clinic">
+      <div class="container">
+        <div class="section-header center">
+          <h2>Hasaki Clinic <span>Bảng giá dịch vụ</span></h2>
+          <p>Bác sĩ da liễu trực tiếp thực hiện - Công nghệ hiện đại</p>
+        </div>
+        <div class="clinic-grid">
+          <div class="clinic-card">
+            <div class="clinic-icon">
+              <img
+                src="data:image/webp;base64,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"
+                alt="Pico"
+              />
+            </div>
+            <div class="clinic-info">
+              <div class="clinic-title">Trẻ Hóa Toning Pico Platinum Pro</div>
+              <div class="clinic-price">2.000.000 ₫</div>
+              <div class="clinic-stats">4.005 lượt</div>
+            </div>
+          </div>
+          <div class="clinic-card">
+            <div class="clinic-icon">
+              <img
+                src="https://th.bing.com/th/id/OIP.8swMyIafETIJFGaLqP55OwHaEo?w=299&h=186&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="IPL"
+              />
+            </div>
+            <div class="clinic-info">
+              <div class="clinic-title">Điều Trị Mụn Bằng IPL (F-AC)</div>
+              <div class="clinic-price">700.000 ₫</div>
+              <div class="clinic-stats">4.042 lượt</div>
+            </div>
+          </div>
+          <div class="clinic-card">
+            <div class="clinic-icon">
+              <img
+                src="https://th.bing.com/th/id/OIP.vcSByl5lCLBaZ4yJtq7gQQHaHa?w=173&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Laser"
+              />
+            </div>
+            <div class="clinic-info">
+              <div class="clinic-title">Điều Trị Nám Laser Revel Lite</div>
+              <div class="clinic-price">1.200.000 ₫</div>
+              <div class="clinic-stats">3.463 lượt</div>
+            </div>
+          </div>
+          <div class="clinic-card">
+            <div class="clinic-icon">
+              <img
+                src="https://th.bing.com/th/id/OIP.7q79YmERsCeYlujRrkV1LwHaEK?w=304&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Combo"
+              />
+            </div>
+            <div class="clinic-info">
+              <div class="clinic-title">Combo Lấy Mụn + Mesoderm + Mặt Nạ</div>
+              <div class="clinic-price">600.000 ₫</div>
+              <div class="clinic-stats">75.569 lượt</div>
+            </div>
+          </div>
+          <div class="clinic-card highlight">
+            <div class="clinic-icon">
+              <img
+                src="https://th.bing.com/th/id/OIP.3Iilg1k15YgSCdCPyRovcQHaHa?w=179&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Diode"
+              />
+            </div>
+            <div class="clinic-info">
+              <div class="clinic-title">
+                Triệt Lông Nguyên Chân Diode Laser (10B)
+              </div>
+              <div class="clinic-price">6.800.000 ₫</div>
+              <div class="clinic-stats">Bảo hành 5 năm</div>
+            </div>
+          </div>
+          <div class="clinic-card">
+            <div class="clinic-icon">
+              <img
+                src="https://th.bing.com/th/id/OIP.t0qmRnnNOiEtNGwf2CZWDwHaEo?w=272&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Triệt"
+              />
+            </div>
+            <div class="clinic-info">
+              <div class="clinic-title">Triệt Lông Nách (Trải Nghiệm)</div>
+              <div class="clinic-price">49.000 ₫</div>
+              <div class="clinic-stats">4.7 ★ (12 đánh giá)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <div class="section-header center">
+          <h2>DANH MỤC SẢN PHẨM</h2>
+        </div>
+        <div class="category-grid">
+          <div class="cat-item">
+            <i class="fas fa-gem"></i><span>Mỹ Phẩm High-End</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-spray-can"></i><span>Nước Hoa</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-face-smile"></i><span>Chăm Sóc Da Mặt</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-hand-sparkles"></i><span>Chăm Sóc Tóc</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-brush"></i><span>Trang Điểm</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-capsules"></i><span>Thực Phẩm Chức Năng</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-tshirt"></i><span>Thời Trang Nữ</span>
+          </div>
+          <div class="cat-item">
+            <i class="fas fa-tooth"></i><span>Chăm Sóc Răng Miệng</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <i class="fas fa-hand-holding-usd"></i
+          ><span>Thanh toán khi nhận hàng</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-truck"></i><span>Giao nhanh miễn phí 2H</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-undo"></i><span>30 ngày đổi trả miễn phí</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-check-circle"></i
+          ><span>Thương hiệu uy tín toàn cầu</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h4>HỖ TRỢ KHÁCH HÀNG</h4>
+          <p class="hotline">1800 6324</p>
+          <ul>
+            <li>Các câu hỏi thường gặp</li>
+            <li>Chính sách đổi trả</li>
+            <li>Phương thức thanh toán</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>VỀ HASAKI.VN</h4>
+          <ul>
+            <li>Giới thiệu</li>
+            <li>Tuyển dụng</li>
+            <li>Chính sách bảo mật</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>KẾT NỐI</h4>
+          <div class="social">
+            <i class="fab fa-facebook-f"></i><i class="fab fa-instagram"></i
+            ><i class="fab fa-tiktok"></i>
+          </div>
+          <h4>THANH TOÁN</h4>
+          <div class="payments">
+            <i class="fab fa-cc-visa"></i><i class="fas fa-credit-card"></i
+            ><span>ATM</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>ĐĂNG KÝ NHẬN KHUYẾN MÃI</h4>
+          <div class="sub-form">
+            <input type="email" placeholder="Email của bạn" /><button>
+              Đăng ký
+            </button>
+          </div>
+          <div class="qr">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=70x70&data=Hasaki"
+              alt="QR"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="container copyright">
+        © 2025 Hasaki.vn - Chất lượng thật, giá trị thật
+      </div>
+    </footer>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
